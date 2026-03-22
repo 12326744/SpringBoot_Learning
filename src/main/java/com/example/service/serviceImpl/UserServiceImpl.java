@@ -30,16 +30,24 @@ public class UserServiceImpl implements UserService {
         return userRepository.findAll();
     }
 
+
     @Override
     public Optional<User> getUserById(int id) {
         return userRepository.findById(id);
+
     }
 
-//    @Override
-//    public User getUserById(int id) {
-//        return userRepository.findById(id)
-//                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
-//    }
+    @Override
+    public void updateUserById(int id, User user) {
+        userRepository.save(user);
+    }
+
+    @Override
+    public void deleteUserById(int id) {
+        userRepository.deleteById(id);
+    }
+
+
 
 
 

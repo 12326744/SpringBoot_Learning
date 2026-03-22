@@ -14,8 +14,7 @@ public interface UserService {
     List<User> getAllUsers();
     Optional<User> getUserById(int id);
 
-//    User getUserById(int id);
-
-
+    void updateUserById(int id, User user);
+    void deleteUserById(int id);
 
 }

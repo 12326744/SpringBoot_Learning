@@ -36,12 +36,28 @@ public class UserController {
         return userService.getAllUsers();
     }
 
-    //gwt user by id
+    //get user by id
     @GetMapping("/{id}")
     public Optional<User> getById(@PathVariable int id){
         return userService.getUserById(id);
-
     }
+
+
+    //update user by id
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateUserById(@PathVariable int id, @RequestBody User user){
+        userService.updateUserById(id,user);
+        return ResponseEntity.ok("user updated successfully with id : "+user.getId());
+    }
+
+    //Delete user by id
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteUserById(@PathVariable int id){
+        userService.deleteUserById(id);
+        return ResponseEntity.ok("User deleted successfully !");
+    }
+
+
 
 
 
